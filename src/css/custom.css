@@ -48,92 +48,152 @@
 }
 
 /* ===============================
-   🧭 SIDEBAR — GitHub Docs style
-   Unified indicator for ALL levels
+   🧭 SIDEBAR — guide lines
+   - One faint vertical line per nesting level, starting under the
+     parent's label.
+   - Expand arrows on the right, slightly smaller than default.
+   - Only the current page is highlighted (accent bar + tint).
+   - Parents of the current page are bold but not coloured.
 ================================ */
 
-/* Base sidebar link reset */
-.menu__link {
-  position: relative;
-  font-weight: 400;
-  background: none;
-  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 10px);
-  color: var(--ifm-menu-color);
+.theme-doc-sidebar-menu {
+  --sb-pad: 0.75rem;     /* left padding of every row's text */
+  --sb-indent: 0.25rem;  /* space between a guide line and its rows */
+  --sb-caret: 1rem;      /* arrow size (default is 1.25rem) */
+  --sb-caret-pad: 0.5rem; /* space around the arrow, right edge of row */
+  --sb-guide: var(--ifm-color-emphasis-200);
+  --sb-guide-hover: var(--ifm-color-emphasis-400);
+  --sb-tint: rgba(5, 80, 243, 0.08);
+  --sb-hover: var(--ifm-color-emphasis-100);
 }
 
-/* Unified left indicator (same vertical line for all levels) */
-.menu__link::before {
+[data-theme="dark"] .theme-doc-sidebar-menu {
+  --sb-guide: var(--ifm-color-emphasis-300);
+  --sb-tint: rgba(76, 141, 255, 0.12);
+  --sb-hover: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Rows ---------- */
+
+.theme-doc-sidebar-menu .menu__link {
+  position: relative;
+  border-radius: 6px;
+  background: none;
+  padding-left: var(--sb-pad);
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 400;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-doc-sidebar-menu .menu__link:hover {
+  background: var(--sb-hover);
+  color: var(--ifm-color-emphasis-900);
+}
+
+/* Category row = [label][arrow]: hover and highlight cover the whole row */
+.theme-doc-sidebar-menu .menu__list-item-collapsible {
+  position: relative;
+  border-radius: 6px;
+  background: none;
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible:hover {
+  background: var(--sb-hover);
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible .menu__link:hover,
+.theme-doc-sidebar-menu .menu__caret,
+.theme-doc-sidebar-menu .menu__caret:hover {
+  background: none;
+}
+
+/* ---------- Arrows (right side, smaller) ---------- */
+
+/* Two kinds of arrow, same position:
+   - a separate button (category with its own page)
+   - drawn inside the label (category without a page, e.g. Tutorials)
+   Both end --sb-caret-pad from the row's right edge. */
+.theme-doc-sidebar-menu .menu__caret {
+  padding-left: var(--sb-caret-pad);
+  padding-right: var(--sb-caret-pad);
+}
+
+.theme-doc-sidebar-menu .menu__link--sublist-caret {
+  padding-right: var(--sb-caret-pad);
+}
+
+.theme-doc-sidebar-menu .menu__caret::before,
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after {
+  width: var(--sb-caret);
+  min-width: var(--sb-caret);
+  height: var(--sb-caret);
+  background-size: calc(var(--sb-caret) * 1.6) calc(var(--sb-caret) * 1.6);
+  opacity: 0.6;
+}
+
+/* ---------- Guide lines ---------- */
+
+/* Child list: line under the start of the parent's label */
+.theme-doc-sidebar-menu .menu__list {
+  margin-left: var(--sb-pad);
+  padding-left: var(--sb-indent);
+  border-left: 1px solid var(--sb-guide);
+}
+
+.theme-doc-sidebar-menu .menu__list:hover {
+  border-left-color: var(--sb-guide-hover);
+}
+
+/* ---------- Text hierarchy ---------- */
+
+/* Categories read as headings for their group */
+.theme-doc-sidebar-menu .menu__link--sublist {
+  font-weight: 500;
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* Top level: Overview, Getting Started, Tutorials, …, Python/API Project */
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__link,
+.theme-doc-sidebar-item-link-level-1 > .menu__link {
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-900);
+}
+
+/* Ancestors of the current page: bold, neutral colour, no background */
+.theme-doc-sidebar-menu .menu__list-item-collapsible--active {
+  background: none;
+}
+
+.theme-doc-sidebar-menu .menu__link--active:not([aria-current="page"]) {
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-900);
+  background: none;
+}
+
+/* ---------- ✅ Current page ---------- */
+
+.theme-doc-sidebar-menu .menu__link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+/* Tint the whole row: a plain link, or a category row whose page is current */
+.theme-doc-sidebar-menu .menu__link[aria-current="page"]:not(.menu__list-item-collapsible > *),
+.theme-doc-sidebar-menu .menu__list-item-collapsible:has(> .menu__link[aria-current="page"]) {
+  background: var(--sb-tint);
+}
+
+/* Accent bar on the guide line (nested rows only) */
+.theme-doc-sidebar-menu .menu__list .menu__link[aria-current="page"]:not(.menu__list-item-collapsible > *)::before,
+.theme-doc-sidebar-menu .menu__list .menu__list-item-collapsible:has(> .menu__link[aria-current="page"])::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
+  left: calc(-1 * var(--sb-indent) - 1px); /* on the parent list's 1px line */
+  top: 4px;
+  bottom: 4px;
   width: 2px;
-  background-color: var(--ifm-color-emphasis-300);
-  transition: background-color 0.2s ease; /* animated slide */
-}
-
-/* Hover effect */
-.menu__link:hover::before {
-  background-color: var(--ifm-color-emphasis-400);
-}
-
-/* ===============================
-   ✅ ACTIVE STATE
-================================ */
-
-/* Active page or folder index */
-.menu__link--active {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-}
-
-.menu__link--active::before {
-  background-color: var(--ifm-color-primary);
-}
-
-/* Folder index (category with link.type=doc) */
-.menu__link--sublist.menu__link--active[href] {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-}
-
-.menu__link--sublist.menu__link--active[href]::before {
-  background-color: var(--ifm-color-primary);
-}
-
-/* Parent folders when child page is active */
-.menu__list-item-collapsible > .menu__link.menu__link--active:not([href]),
-.menu__list-item-collapsible
-  > .menu__link.menu__link--active.menu__link--sublist:not([href]) {
-  font-weight: 400; /* name not colored */
-  color: var(--ifm-menu-color);
-}
-
-.menu__list-item-collapsible
-  > .menu__link.menu__link--active:not([href])::before {
-  background-color: var(--ifm-color-primary); /* only indicator colored */
-}
-
-/* ===============================
-   Remove all default decorations
-================================ */
-.menu__link,
-.menu__link--active {
-  border-left: none !important;
-  border-radius: 0 !important;
-  background: none !important;
-}
-
-/* Dark mode hover polish */
-[data-theme="dark"] .menu__link:hover {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-/* ===============================
-   Collapse non-active folders automatically
-================================ */
-.menu__list-item-collapsible:not(.menu__list-item-collapsible--active)
-  > .menu__list {
-  display: none;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
 }
