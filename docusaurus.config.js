@@ -32,10 +32,17 @@ const config = {
           sidebarPath: "./sidebars.js",
 
           // Versioning configuration
-          lastVersion: "current",
+          // The latest released version (first entry in versions.json) is the
+          // default at /docs/. Unreleased docs are served at /docs/next/.
           versions: {
             current: {
               label: "Unreleased 🚧",
+            },
+            "0.2.0": {
+              label: "v0.2.0",
+            },
+            "0.1.0": {
+              label: "v0.1.0",
             },
           },
 
@@ -63,8 +70,11 @@ const config = {
       title: "Home",
       items: [
         {
-          type: "docSidebar",
-          sidebarId: "mainSidebar",
+          // Plain link, not a docSidebar item: a docSidebar item follows the
+          // version being browsed or last picked in the dropdown. /docs/
+          // always serves the latest released version.
+          to: "/docs/",
+          activeBasePath: "docs",
           position: "left",
           label: "Docs",
         },
