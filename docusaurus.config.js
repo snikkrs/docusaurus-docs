@@ -70,8 +70,11 @@ const config = {
       title: "Home",
       items: [
         {
-          type: "docSidebar",
-          sidebarId: "mainSidebar",
+          // Plain link, not a docSidebar item: a docSidebar item follows the
+          // version being browsed or last picked in the dropdown. /docs/
+          // always serves the latest released version.
+          to: "/docs/",
+          activeBasePath: "docs",
           position: "left",
           label: "Docs",
         },
