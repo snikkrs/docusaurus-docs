@@ -3,7 +3,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "Docs as Code",
+  title: "Docs-as-Code",
   tagline: "Using Docusaurus framework for building and deployment.",
   favicon: "img/favicon.ico",
 
@@ -61,10 +61,6 @@ const config = {
 
     navbar: {
       title: "Home",
-      logo: {
-        alt: "Docs Logo",
-        src: "img/logo.svg",
-      },
       items: [
         {
           type: "docSidebar",
