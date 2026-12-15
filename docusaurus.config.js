@@ -59,6 +59,21 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      // Release Notes: a separate docs section at /release-notes/.
+      // Not versioned, so every docs version shows the same, current notes.
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "release-notes",
+        path: "release-notes",
+        routeBasePath: "release-notes",
+        sidebarPath: "./sidebarsReleaseNotes.js",
+        editUrl: "https://github.com/snikkrs/docusaurus-docs/tree/main/",
+      },
+    ],
+  ],
+
   themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
@@ -75,6 +90,18 @@ const config = {
           activeBasePath: "docs",
           position: "left",
           label: "Docs",
+        },
+        {
+          // Not versioned: the same glossary for every docs version
+          to: "/glossary",
+          position: "left",
+          label: "Glossary",
+        },
+        {
+          to: "/release-notes/",
+          activeBasePath: "release-notes",
+          position: "right",
+          label: "Release Notes",
         },
         {
           type: "docsVersionDropdown",

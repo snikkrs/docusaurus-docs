@@ -1,5 +1,7 @@
 ---
 title: Release Notes
+sidebar_label: All releases
+sidebar_position: 0
 ---
 
 Changes to this documentation site in each release, newest first.
@@ -9,4 +11,4 @@ Changes to this documentation site in each release, newest first.
 | [v0.2.0](./v0.2.0.md) | 2026-12-12 | New section structure, redesigned sidebar, latest release shown by default |
 | [v0.1.0](./v0.1.0.md) | 2025-12-24 | First release |
 
-Changes that are not released yet are in the **Unreleased** version, available from the version dropdown.
+Documentation changes that are not released yet are in the **Unreleased** version of the docs, available from the version dropdown.
