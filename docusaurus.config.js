@@ -5,7 +5,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 const config = {
   title: "Docs-as-Code",
   tagline: "Using Docusaurus framework for building and deployment.",
-  favicon: "img/favicon.ico",
+  favicon: "img/favicon.svg",
 
   future: {
     v4: true,
@@ -38,6 +38,9 @@ const config = {
             current: {
               label: "Unreleased 🚧",
             },
+            "0.3.0": {
+              label: "v0.3.0",
+            },
             "0.2.0": {
               label: "v0.2.0",
             },
@@ -59,9 +62,22 @@ const config = {
     ],
   ],
 
-  themeConfig: {
-    image: "img/docusaurus-social-card.jpg",
+  plugins: [
+    [
+      // Release Notes: a separate docs section at /release-notes/.
+      // Not versioned, so every docs version shows the same, current notes.
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "release-notes",
+        path: "release-notes",
+        routeBasePath: "release-notes",
+        sidebarPath: "./sidebarsReleaseNotes.js",
+        editUrl: "https://github.com/snikkrs/docusaurus-docs/tree/main/",
+      },
+    ],
+  ],
 
+  themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -77,6 +93,18 @@ const config = {
           activeBasePath: "docs",
           position: "left",
           label: "Docs",
+        },
+        {
+          // Not versioned: the same glossary for every docs version
+          to: "/glossary",
+          position: "left",
+          label: "Glossary",
+        },
+        {
+          to: "/release-notes/",
+          activeBasePath: "release-notes",
+          position: "right",
+          label: "Release Notes",
         },
         {
           type: "docsVersionDropdown",
