@@ -5,7 +5,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 const config = {
   title: "Docs-as-Code",
   tagline: "Using Docusaurus framework for building and deployment.",
-  favicon: "img/favicon.ico",
+  favicon: "img/favicon.svg",
 
   future: {
     v4: true,
@@ -60,8 +60,6 @@ const config = {
   ],
 
   themeConfig: {
-    image: "img/docusaurus-social-card.jpg",
-
     colorMode: {
       respectPrefersColorScheme: true,
     },
