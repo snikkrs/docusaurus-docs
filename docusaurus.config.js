@@ -38,6 +38,9 @@ const config = {
             current: {
               label: "Unreleased 🚧",
             },
+            "0.3.0": {
+              label: "v0.3.0",
+            },
             "0.2.0": {
               label: "v0.2.0",
             },
