@@ -197,3 +197,40 @@
   border-radius: 2px;
   background: var(--ifm-color-primary);
 }
+
+/* ===============================
+   📝 RELEASE NOTES — section markers
+   Coloured bar left of the Added / Changed / Removed headings.
+   Only on Release Notes pages; other headings stay plain.
+================================ */
+
+.plugin-id-release-notes {
+  --rn-added: #1a7f37;
+  --rn-changed: #bf8700;
+  --rn-removed: #cf222e;
+}
+
+[data-theme="dark"].plugin-id-release-notes {
+  --rn-added: #3fb950;
+  --rn-changed: #d29922;
+  --rn-removed: #f85149;
+}
+
+.plugin-id-release-notes .markdown h2#added,
+.plugin-id-release-notes .markdown h2#changed,
+.plugin-id-release-notes .markdown h2#removed {
+  padding-left: 0.75rem;
+  border-left: 4px solid;
+}
+
+.plugin-id-release-notes .markdown h2#added {
+  border-left-color: var(--rn-added);
+}
+
+.plugin-id-release-notes .markdown h2#changed {
+  border-left-color: var(--rn-changed);
+}
+
+.plugin-id-release-notes .markdown h2#removed {
+  border-left-color: var(--rn-removed);
+}
